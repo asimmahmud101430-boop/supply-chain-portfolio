@@ -1,0 +1,105 @@
+{
+  "name": "Asim Mahmud OVI",
+  "shortName": "Asim Mahmud OVI",
+  "university": "Ahsanullah University of Science and Technology",
+  "department": "Industrial & Production Engineering",
+  "stage": "3rd year · 2nd semester",
+  "graduation": "May 2028",
+  "location": "Dhaka, Bangladesh",
+  "email": "asimmahmud101430@gmail.com",
+  "linkedin": "https://www.linkedin.com/in/asim-mahmud-ovi-868761309",
+  "skills": [
+    { "name": "Microsoft Excel", "level": "Basic" },
+    { "name": "Microsoft Power BI", "level": "Basic" }
+  ],
+  "roles": [
+    { "title": "Executive · Asst. Head of Logistics & Operations", "organization": "AUST Innovation and Design Club" },
+    { "title": "Joint General Secretary", "organization": "Dwipshikha" }
+  ],
+  "projects": [
+    {
+      "id": "inventory",
+      "number": "01",
+      "title": "Inventory planning",
+      "fullTitle": "Inventory & Replenishment Planning",
+      "category": "Inventory control",
+      "status": "Planned",
+      "summary": "Prioritize retail products and model when to reorder using sales history and documented inventory assumptions.",
+      "question": "Which products need attention, and when should stock be replenished?",
+      "tools": "Excel · Power Query",
+      "effort": "32–42 hours",
+      "scope": "30 selected products",
+      "flow": ["Sales history", "Stock policy", "Reorder plan"],
+      "source": "UCI Online Retail",
+      "sourceUrl": "https://archive.ics.uci.edu/dataset/352/online+retail",
+      "data": "Use UK sales from January–October 2011 and select 30 products by historical sales revenue. Create a separately labelled simulated inventory snapshot for 1 November 2011, including on-hand stock, open orders, backorders and fixed supplier lead times.",
+      "steps": [
+        ["Prepare the sales data", "Preserve the original file. Clean dates and product codes in Power Query, filter the analysis period, and document how cancellations, returns and non-product entries are treated."],
+        ["Build daily product histories", "Include all 304 calendar days, including days with zero recorded sales. Reconcile the daily matrix with the cleaned transaction totals."],
+        ["Set product priorities", "Rank the 30 selected products by sales revenue and apply a documented revenue-based ABC rule. Explain that revenue priority does not establish profit contribution."],
+        ["Model replenishment", "Use average daily sales, daily variability, simulated lead times and a documented safety factor. Calculate inventory position, safety stock, reorder points and illustrative order quantities."],
+        ["Verify and communicate", "Check a manual example and test stock and lead-time changes. Create an Excel dashboard, an action table and a one-page case study with evidence-based recommendations."]
+      ],
+      "measures": ["Historical sales revenue", "SKUs requiring reorder", "A-class SKUs requiring reorder", "On-hand days of cover"],
+      "deliverables": ["Excel workbook with visible formulas and assumptions", "Replenishment dashboard and SKU action table", "One-page case study and reproducible README"],
+      "limits": "Sales are a proxy for demand; lost sales are not observed. Inventory balances and lead times are simulated. The basic model assumes fixed lead time and does not account for supplier MOQs, pack sizes or demand seasonality.",
+      "validation": "Source totals must reconcile to product and daily totals. Review the zero-sales calendar, missing inputs, formula errors, and the direction of changes when stock or lead time changes."
+    },
+    {
+      "id": "demand",
+      "number": "02",
+      "title": "Demand forecasting",
+      "fullTitle": "Demand Forecasting & Accuracy Review",
+      "category": "Demand planning",
+      "status": "Planned",
+      "summary": "Compare simple weekly sales forecasts on unseen data and explain the accuracy, bias and planning implications.",
+      "question": "Which simple forecast provides a useful baseline for weekly planning?",
+      "tools": "Excel · Power BI",
+      "effort": "22–30 hours",
+      "scope": "5 selected products",
+      "flow": ["Weekly sales", "Forecast models", "Accuracy review"],
+      "source": "UCI Online Retail",
+      "sourceUrl": "https://archive.ics.uci.edu/dataset/352/online+retail",
+      "data": "Select five products from the retail dataset and construct a contiguous calendar of complete weeks. Include zero-sales weeks. Set aside the last four complete weeks as a holdout and use an earlier validation period to choose model settings.",
+      "steps": [
+        ["Define the weekly calendar", "Choose and document the start of each week. Exclude partial boundary weeks, clean the transaction data and aggregate units by product and week."],
+        ["Inspect demand patterns", "Review missing weeks, unusual sales and product-level variability. Record any treatment of outliers and retain the original observations."],
+        ["Build forecasting baselines", "Compare a naive forecast and a moving average. Use earlier validation data to select the moving-average window. Fix a four-week forecast origin and document how each baseline produces multi-step predictions."],
+        ["Evaluate unseen weeks", "Compare both methods over the same four held-out weeks. Calculate MAE, signed bias and WAPE when total actual units are positive. Keep holdout observations out of model selection."],
+        ["Present a planning recommendation", "Build a forecast-versus-actual report, explain where the chosen method struggles, and connect forecast uncertainty with inventory and production decisions."]
+      ],
+      "measures": ["Mean absolute error (units)", "Forecast bias (forecast minus actual)", "WAPE with a valid denominator", "Forecast versus actual units"],
+      "deliverables": ["Excel forecasts and model evaluation table", "Power BI accuracy report after validating the Excel model", "Case study documenting the forecast origin and evaluation method"],
+      "limits": "Recorded sales may understate demand during historical stockouts. The data window is short for annual seasonality. The holdout is small, so one result does not establish that a model will perform best in future periods.",
+      "validation": "Check calendar completeness and aggregation totals. Compare a manually calculated forecast with the workbook. Confirm that both methods use the same forecast horizon and no future observations leak into model settings."
+    },
+    {
+      "id": "ppic",
+      "number": "03",
+      "title": "Production & capacity",
+      "fullTitle": "Production Planning & Capacity Analysis",
+      "category": "Production planning & inventory control",
+      "status": "Planned",
+      "summary": "Translate a demand plan into weekly production and material requirements, then identify capacity gaps in a factory scenario.",
+      "question": "Can a production plan meet demand with the available materials and capacity?",
+      "tools": "Excel · Power Query",
+      "effort": "24–32 hours",
+      "scope": "3 products · 8 weeks",
+      "flow": ["Demand plan", "Materials & load", "Production plan"],
+      "source": "Documented synthetic manufacturing data",
+      "sourceUrl": null,
+      "data": "Create a fictional factory with three finished products, an eight-week demand plan, product bills of materials, opening stock, scheduled receipts and lead times. Add processing times, working days, shifts and a documented usable-capacity assumption. All operating data is synthetic.",
+      "steps": [
+        ["Define the operating scenario", "Create input tables for products, weekly demand, finished-goods stock, component stock, bills of materials, receipts and work-center capacity. Keep units and weekly boundaries consistent."],
+        ["Build the production schedule", "Calculate weekly projected finished-goods balances and net production requirements. State the lot-sizing rule and preserve the distinction between planned production and actual output."],
+        ["Calculate material requirements", "Explode the product bills of materials, net against stock and scheduled receipts, and offset planned component orders by lead time. Flag required releases that fall before the planning horizon."],
+        ["Compare load with capacity", "Multiply planned quantities by processing minutes per unit. Compare the weekly required minutes with usable work-center minutes. Label overloaded weeks; the initial plan is not capacity-feasible until those gaps are resolved."],
+        ["Test a feasible response", "Evaluate a documented higher-demand scenario and options such as changing production timing or available hours. Recalculate inventory, component requirements and capacity before recommending an option."]
+      ],
+      "measures": ["Projected finished-goods balance", "Component shortages by week", "Capacity utilization by work center", "Unresolved capacity gap (minutes)"],
+      "deliverables": ["Excel production schedule and material requirements model", "Weekly load-versus-capacity dashboard", "Scenario comparison and a documented planning recommendation"],
+      "limits": "This is a learning simulation, not a real factory implementation. Processing times, lead times and usable capacity are assumptions. Explicitly document whether setup time, scrap, yield loss and downtime are included.",
+      "validation": "Reconcile opening stock plus receipts minus consumption to ending stock. Trace one component manually through its bill of materials and lead-time offset. Increasing demand should flow through production, material needs and capacity load."
+    }
+  ]
+}
